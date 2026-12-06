@@ -1,8 +1,8 @@
 # Contributor: Your Name <your@email.com>
 # Maintainer: Your Name <your@email.com>
 pkgname=umbriel
-_commit="eb9f426af0ba08322528607541043e330d01c43b"
-pkgver=0_git20261101
+_commit="63afd40cbb70ddb6861117282265ceb1619e11f7"
+pkgver=0_git20261206
 pkgrel=0
 pkgdesc="Wayland compositor based on wlroots and UmbrielFX"
 url="https://github.com/noctalia-dev/umbriel"
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-0627bec24a92cba0d14054f7c7008e31bf21f33174f607928617eb688d205dc74248f5f89eb24bdfb1c76ea70808d214adfc27ecf5f79fecf0a193bedbcdb159  umbriel-eb9f426af0ba08322528607541043e330d01c43b.tar.gz
+b3a90487e329bb5935bb717c72e274936b3999f41d380c91330e34fa8480f285f2513932d7e51ac3e005d10c22ba9379126b123330ff0f5acefc5db6e821bf08  umbriel-63afd40cbb70ddb6861117282265ceb1619e11f7.tar.gz
 "

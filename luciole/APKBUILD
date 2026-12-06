@@ -1,8 +1,7 @@
 # Contributor: remboplay7 <your@email.com>
 # Maintainer: remboplay7 <your@email.com>
 pkgname=luciole
-_commit="ef46ab50862309367278cf2bf33d78e1ee607a04"
-pkgver=0_git20261125
+pkgver=1.0.0
 pkgrel=0
 pkgdesc="Luciole utility from Noctalia ecosystem"
 url="https://github.com/noctalia-dev/luciole"
@@ -23,9 +22,9 @@ makedepends="
 	librsvg-dev
 "
 
-source="$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz
+source="$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz
 	stb-master.tar.gz::https://github.com/nothings/stb/archive/refs/heads/master.tar.gz"
-builddir="$srcdir/$pkgname-$_commit"
+builddir="$srcdir/$pkgname-$pkgver"
 options="!check"
 
 prepare() {
@@ -48,7 +47,8 @@ package() {
 	DESTDIR="$pkgdir" meson install --no-rebuild -C build
 }
 
+
 sha512sums="
-89be22467e79bec813940928b1e07d95920748be8c4634ca8f862c3910f63f0fc9482200a6239c3cb073a324bdec8bc0fc3c9dd6f074bf77fdb3f3ee420aa231  luciole-ef46ab50862309367278cf2bf33d78e1ee607a04.tar.gz
+e70936b571a420d1942619895e40ba3955ea3d870fc16961ecc7b4b7689160e84bf4da0f980cabe3a6e54631c8f9648c7cccec58d05fdf5ce73fc8f49d809286  luciole-1.0.0.tar.gz
 f26ecc04dda9121ffdec9f73d7a5838478c6a1ea91af77441493a1b0e671c7f23234fc1316714e6c9a1867d1ad204d65fb5efa1cab66f9e4ffa4fed7d12dfda3  stb-master.tar.gz
 "
