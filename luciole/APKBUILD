@@ -1,7 +1,7 @@
 # Contributor: remboplay7 <your@email.com>
 # Maintainer: remboplay7 <your@email.com>
 pkgname=luciole
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=0
 pkgdesc="Luciole utility from Noctalia ecosystem"
 url="https://github.com/noctalia-dev/luciole"
@@ -49,6 +49,6 @@ package() {
 
 
 sha512sums="
-e70936b571a420d1942619895e40ba3955ea3d870fc16961ecc7b4b7689160e84bf4da0f980cabe3a6e54631c8f9648c7cccec58d05fdf5ce73fc8f49d809286  luciole-1.0.0.tar.gz
+200df1d43247e18f71cde500105a2bee9c2cc93729e4867bddc1e33e4f9e965430ffc9a3508394f49a674d1952484d48f1c36f56932e76f94c7022b4c2051fc9  luciole-1.1.0.tar.gz
 f26ecc04dda9121ffdec9f73d7a5838478c6a1ea91af77441493a1b0e671c7f23234fc1316714e6c9a1867d1ad204d65fb5efa1cab66f9e4ffa4fed7d12dfda3  stb-master.tar.gz
 "
