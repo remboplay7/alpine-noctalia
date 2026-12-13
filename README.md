@@ -6,19 +6,27 @@
 
 Первой строкой в файле `/etc/apk/repositories` вставляем `https://raw.githubusercontent.com/remboplay7/alpine-noctalia/main`  (либо клонируем гит репо себе и подключаем как локальный репозиторий)
 
-Обновляем репо `doas apk update --allow-untrusted`
+Чтобы репозиторий стал доверенным, добавьте публичный ключ подписи из этого репозитория в `/etc/apk/keys` (файл `alpine-6abcf56e.rsa.pub` лежит в корне репозитория):
 
-`--allow-untrusted` нужно писать ибо мне лень все эти ключи туда сюда, по тем же причинам его нужно писать и при каждой установке пакетов из этого репо тоже.
-
-Проверяем пакеты `apk policy --allow-untrusted <интересующий_пакет>`, вы должны увидеть строчки вроде:
 ```
-doas apk policy noctalia --allow-untrusted
+doas wget -O /etc/apk/keys/alpine-6abcf56e.rsa.pub https://raw.githubusercontent.com/remboplay7/alpine-noctalia/main/alpine-6abcf56e.rsa.pub
+```
+или, если нет `wget`:
+```
+curl -fsSL https://raw.githubusercontent.com/remboplay7/alpine-noctalia/main/alpine-6abcf56e.rsa.pub | doas tee /etc/apk/keys/alpine-6abcf56e.rsa.pub >/dev/null
+```
+
+Обновляем индекс: `doas apk update`. Флаг `--allow-untrusted` больше не нужен — индекс и пакеты подписаны, а ключ установлен.
+
+Проверяем пакеты `apk policy <интересующий_пакет>`, вы должны увидеть строчки вроде:
+```
+doas apk policy noctalia
 noctalia policy:
   5.6.0-r0:
     lib/apk/db/installed
 ```
-Можно приступать к установке `doas apk add noctalia --allow-untrusted` для noctalia.
-И `doas apk add umbriel --allow-untrusted` для noctalia соответственно.
+Можно приступать к установке `doas apk add noctalia` для noctalia.
+И `doas apk add umbriel` для umbriel соответственно.
 
 Дальнейший запуск и пользование не отличаются от любых других дистрибутивов с OpenRC.
 ## Для ноулайферов
@@ -47,7 +55,7 @@ abuild нужна пара RSA ключей, генерируем:
 
 Ну или `abuild checksum && abuild -r -c`
 
-После успешной сборки обязательно `doas apk update --allow-untrusted`
+После успешной сборки обязательно `doas apk update`. Если вы собрали пакеты своим ключом, установите его публичную часть в `/etc/apk/keys` (`.rsa.pub` рядом с вашим `.rsa`), иначе apk пометит индекс как неподписанный/недоверенный.
 
 
 Если всё собралось как надо, готовые пакеты вы можете найти примерно по такому пути (часть директории  `abuild/alpine-noctalia` у вас может отличатся если корневая директория проекта была переименована):
