@@ -1,8 +1,8 @@
 # Contributor: Your Name <your@email.com>
 # Maintainer: Your Name <your@email.com>
 pkgname=xdg-desktop-portal-umbriel
-_commit="ecc0c35d5aacb6ec00ff07e1aa0fe0d30696dfef"
-pkgver=0_git20261206
+_commit="7a6ff1cb916bba0e6ef6cba78b21b13e43986a27"
+pkgver=0_git20261220
 pkgrel=0
 pkgdesc="Desktop portal for Umbriel WM"
 url="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
@@ -43,7 +43,7 @@ pkgver() {
 		cd "$builddir"
 		printf "0_git%s.%s" "$(date -u +%Y%m%m)" "$(git rev-parse --short HEAD)"
 	else
-		printf "0_git20261206.%s" "${_commit:0:7}"
+		printf "0_git20261220.%s" "${_commit:0:7}"
 	fi
 }
 
@@ -66,6 +66,6 @@ check() {
 }
 
 sha512sums="
-d2e11db3c797506c9d3127f2a67dc17df26749c3775b4e94dbb4157172bf9baf5ca974f3bb5c88b141d2de092bbaabb2977bc3c642e78ca9afa35ba0a5d8a53a  xdg-desktop-portal-umbriel-ecc0c35d5aacb6ec00ff07e1aa0fe0d30696dfef.tar.gz
+0d5e919368a6a160a6dc8db00ef898ab7c8ed0ce4018bce99bf9e95578b2cdb7631e828c63716a4068d7a5552b7e05fa0d12fa61267d9f6949c8247700897516  xdg-desktop-portal-umbriel-7a6ff1cb916bba0e6ef6cba78b21b13e43986a27.tar.gz
 f26ecc04dda9121ffdec9f73d7a5838478c6a1ea91af77441493a1b0e671c7f23234fc1316714e6c9a1867d1ad204d65fb5efa1cab66f9e4ffa4fed7d12dfda3  stb-master.tar.gz
 "
