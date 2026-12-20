@@ -1,8 +1,7 @@
 # Contributor: Your Name <your@email.com>
 # Maintainer: Your Name <your@email.com>
 pkgname=xdg-desktop-portal-umbriel
-_commit="7a6ff1cb916bba0e6ef6cba78b21b13e43986a27"
-pkgver=0_git20261220
+pkgver=1.1.0
 pkgrel=0
 pkgdesc="Desktop portal for Umbriel WM"
 url="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
@@ -27,24 +26,15 @@ makedepends="
 	pipewire-dev
 	sdbus-cpp-dev
 "
-source="$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz
+source="$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz
 				stb-master.tar.gz::https://github.com/nothings/stb/archive/refs/heads/master.tar.gz"
-builddir="$srcdir/$pkgname-$_commit"
+builddir="$srcdir/$pkgname-$pkgver"
 
 prepare() {
 	default_prepare
 
 	mkdir -p "$builddir"/include/stb
 	cp "$srcdir"/stb-master/*.h "$builddir"/include/stb/
-}
-
-pkgver() {
-	if [ -d "$builddir/.git" ]; then
-		cd "$builddir"
-		printf "0_git%s.%s" "$(date -u +%Y%m%m)" "$(git rev-parse --short HEAD)"
-	else
-		printf "0_git20261220.%s" "${_commit:0:7}"
-	fi
 }
 
 build() {
@@ -66,6 +56,6 @@ check() {
 }
 
 sha512sums="
-0d5e919368a6a160a6dc8db00ef898ab7c8ed0ce4018bce99bf9e95578b2cdb7631e828c63716a4068d7a5552b7e05fa0d12fa61267d9f6949c8247700897516  xdg-desktop-portal-umbriel-7a6ff1cb916bba0e6ef6cba78b21b13e43986a27.tar.gz
+715086fd3b59bb499a5eff06d4e3d17c6998b5ea2fd3b11a3fdae778336f8aa89a5ec9635947ae542893f2b9777ba832b42645e3988bdd9071ed44e93cd32f3d  xdg-desktop-portal-umbriel-1.1.0.tar.gz
 f26ecc04dda9121ffdec9f73d7a5838478c6a1ea91af77441493a1b0e671c7f23234fc1316714e6c9a1867d1ad204d65fb5efa1cab66f9e4ffa4fed7d12dfda3  stb-master.tar.gz
 "
