@@ -22,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/remboplay7/alpine-noctalia/main/alp
 ```
 doas apk policy noctalia
 noctalia policy:
-  5.6.0-r0:
+  5.8.0-r0:
     lib/apk/db/installed
 ```
 Можно приступать к установке `doas apk add noctalia` для noctalia.

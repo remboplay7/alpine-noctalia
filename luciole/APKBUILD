@@ -1,8 +1,8 @@
 # Contributor: remboplay7 <your@email.com>
 # Maintainer: remboplay7 <your@email.com>
 pkgname=luciole
-pkgver=1.2.0
-pkgrel=1
+pkgver=1.3.0
+pkgrel=0
 pkgdesc="Luciole utility from Noctalia ecosystem"
 url="https://github.com/noctalia-dev/luciole"
 arch="all"
@@ -13,17 +13,29 @@ makedepends="
 	pkgconf
 	wayland-dev
 	wayland-protocols
+	mesa-dev
 	curl-dev
-	gdk-pixbuf-dev
-	tomlplusplus-dev
+	libxml2-dev
+	glib-dev
+	libxkbcommon-dev
+	freetype-dev
+	fontconfig-dev
+	cairo-dev
 	pango-dev
-	libarchive-dev
-	acl-dev
+	harfbuzz-dev
+	gdk-pixbuf-dev
+	libpng-dev
 	librsvg-dev
+	libwebp-dev
+	tomlplusplus-dev
+	nlohmann-json
+	libarchive-dev
+	xz-dev
+	acl-dev
+	stb
 "
 
-source="$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz
-	stb-master.tar.gz::https://github.com/nothings/stb/archive/refs/heads/master.tar.gz"
+source="$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 builddir="$srcdir/$pkgname-$pkgver"
 options="!check"
 
@@ -31,8 +43,8 @@ prepare() {
 	default_prepare
 
 	mkdir -p "$builddir"/include/stb
-	cp "$srcdir"/stb-master/*.h "$builddir"/include/stb/
-	cp "$srcdir"/stb-master/*.h "$builddir"/include/
+	cp /usr/include/stb_*.h "$builddir"/include/stb/
+	cp /usr/include/stb_*.h "$builddir"/include/
 }
 
 build() {
@@ -49,6 +61,5 @@ package() {
 
 
 sha512sums="
-a1e46c121a25fb1a52ae5e63c555afbe473773319b69632845741fda6a770c20e464cb94877ce5bd4ea025efc3169094b7931c26c4fdbd4aede66de1d8d147e9  luciole-1.2.0.tar.gz
-f26ecc04dda9121ffdec9f73d7a5838478c6a1ea91af77441493a1b0e671c7f23234fc1316714e6c9a1867d1ad204d65fb5efa1cab66f9e4ffa4fed7d12dfda3  stb-master.tar.gz
+315a028a151926c2818aafd0aca490d3a3b80f037eca9f1d1546c7dbb9cf496b4302bb6b05b37a27ffee255d3d9f113eef617b03e513dda769710ccbed779ca6  luciole-1.3.0.tar.gz
 "

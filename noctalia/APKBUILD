@@ -1,6 +1,6 @@
 # Maintainer: Name Surname <example@gmail.com>
 pkgname=noctalia
-pkgver=5.6.0
+pkgver=5.8.0
 pkgrel=0
 pkgdesc="A sleek, customizable desktop shell crafted for Wayland"
 url="https://github.com/noctalia-dev/noctalia"
@@ -38,6 +38,7 @@ makedepends="
 	libical-dev
 	libjxl-dev
 	libsndfile-dev
+	stb
 	"
 # Опционально для виджетов в рантайме: upower, pipewire, brightnessctl/ddcutil
 depends="font-jetbrains-mono
@@ -54,16 +55,13 @@ depends="font-jetbrains-mono
 				 hicolor-icon-theme"
 #subpackages="$pkgname-doc"
 
-#_stb_commit="5736b15f7ea0ff732947211128b389d01b51e4bf"
-
-source="$pkgname-$pkgver.tar.gz::https://github.com/noctalia-dev/noctalia/archive/refs/tags/v$pkgver.tar.gz
-				stb-master.tar.gz::https://github.com/nothings/stb/archive/refs/heads/master.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/noctalia-dev/noctalia/archive/refs/tags/v$pkgver.tar.gz"
 
 prepare() {
 	default_prepare
 
 	mkdir -p "$builddir"/include/stb
-	cp "$srcdir"/stb-master/*.h "$builddir"/include/stb/
+	cp /usr/include/stb_*.h "$builddir"/include/stb/
 }
 
 build() {
@@ -83,6 +81,5 @@ package() {
 	DESTDIR="$pkgdir" meson install --no-rebuild -C output
 }
 sha512sums="
-cab7ff826ff66a311bf544d9882af57b077c367ec017a1a1f2bc585ad8c2e23748fde9d9ec496033effdb7c4d080c873297deb62685ab42df69d044f5f190db5  noctalia-5.6.0.tar.gz
-f26ecc04dda9121ffdec9f73d7a5838478c6a1ea91af77441493a1b0e671c7f23234fc1316714e6c9a1867d1ad204d65fb5efa1cab66f9e4ffa4fed7d12dfda3  stb-master.tar.gz
+66c9877add1654f61e5d1631cc1dce8ed248be23dcc12cebe7639b5f85fd8edfbe3b538ef49f9f578436682cf5cc387c55fa1a2746c29feb0a30b4ea69469588  noctalia-5.8.0.tar.gz
 "
